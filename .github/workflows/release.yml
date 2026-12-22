@@ -24,19 +24,9 @@ jobs:
           NAME="$(node -p "require('./package.json').name")"
           test "$NAME" = "@engelde/tetris-cli"
           test "${GITHUB_REF_NAME}" = "v${VERSION}"
-      - name: Ensure npm token is configured
-        run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "NPM_TOKEN secret is not configured." >&2
-            exit 1
-          fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: npm run lint
       - run: npm run build
       - run: npm test
       - run: npm audit
       - run: npm pack --dry-run --json
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
