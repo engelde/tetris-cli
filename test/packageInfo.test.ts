@@ -11,6 +11,6 @@ describe("Package metadata", () => {
 		assert.equal(getPackageName(), packageJson.name)
 		assert.equal(getPackageVersion(), packageJson.version)
 		assert.equal(getPackageName(), "@engelde/tetris-cli")
-		assert.equal(getPackageVersion(), "1.0.0")
+		assert.equal(getPackageVersion(), "1.0.1")
 	})
 })
