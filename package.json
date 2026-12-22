@@ -1,6 +1,6 @@
 {
 	"name": "@engelde/tetris-cli",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "A CLI recreation of Tetris — right in your terminal",
 	"type": "module",
 	"main": "dist/index.js",
